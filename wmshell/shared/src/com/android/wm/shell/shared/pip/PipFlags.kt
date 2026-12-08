@@ -18,7 +18,7 @@ package com.android.wm.shell.shared.pip
 
 import android.app.AppGlobals
 import android.content.pm.PackageManager
-import android.window.DesktopExperienceFlags.ENABLE_DESKTOP_WINDOWING_PIP
+import app.lawnchair.compat.LegacyDesktopFlags.ENABLE_DESKTOP_WINDOWING_PIP
 import com.android.wm.shell.Flags
 
 class PipFlags {

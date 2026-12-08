@@ -32,6 +32,7 @@ import android.view.WindowManager;
 import android.window.DesktopExperienceFlags;
 import android.window.DesktopModeFlags;
 
+import app.lawnchair.compat.LegacyDesktopFlags;
 import com.android.internal.R;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.window.flags2.Flags;
@@ -226,8 +227,8 @@ public class DesktopModeStatus {
 
         if (false) {
             // LC-Ignored: Intentional, all Android desktop flags are disabled
-            ENABLE_MULTIPLE_DESKTOPS_FRONTEND = DesktopExperienceFlags.ENABLE_MULTIPLE_DESKTOPS_FRONTEND.isTrue();
-            ENABLE_MULTIPLE_DESKTOPS_BACKEND = DesktopExperienceFlags.ENABLE_MULTIPLE_DESKTOPS_BACKEND.isTrue();
+            ENABLE_MULTIPLE_DESKTOPS_FRONTEND = LegacyDesktopFlags.ENABLE_MULTIPLE_DESKTOPS_FRONTEND.isTrue();
+            ENABLE_MULTIPLE_DESKTOPS_BACKEND = LegacyDesktopFlags.ENABLE_MULTIPLE_DESKTOPS_BACKEND.isTrue();
         } else {
             ENABLE_MULTIPLE_DESKTOPS_FRONTEND = false;
             ENABLE_MULTIPLE_DESKTOPS_BACKEND = false;
@@ -248,8 +249,8 @@ public class DesktopModeStatus {
 
         if (false) {
             // LC-Ignored: Intentional, all Android desktop flags are disabled
-            ENABLE_MULTIPLE_DESKTOPS_FRONTEND = DesktopExperienceFlags.ENABLE_MULTIPLE_DESKTOPS_FRONTEND.isTrue();
-            ENABLE_MULTIPLE_DESKTOPS_BACKEND = DesktopExperienceFlags.ENABLE_MULTIPLE_DESKTOPS_BACKEND.isTrue();
+            ENABLE_MULTIPLE_DESKTOPS_FRONTEND = LegacyDesktopFlags.ENABLE_MULTIPLE_DESKTOPS_FRONTEND.isTrue();
+            ENABLE_MULTIPLE_DESKTOPS_BACKEND = LegacyDesktopFlags.ENABLE_MULTIPLE_DESKTOPS_BACKEND.isTrue();
         } else {
             ENABLE_MULTIPLE_DESKTOPS_FRONTEND = false;
             ENABLE_MULTIPLE_DESKTOPS_BACKEND = false;
@@ -349,7 +350,7 @@ public class DesktopModeStatus {
         if (DesktopExperienceFlags.ENABLE_DESKTOP_FIRST_BASED_DEFAULT_TO_DESKTOP_BUGFIX.isTrue()) {
             return true;
         }
-        if (!DesktopExperienceFlags.ENTER_DESKTOP_BY_DEFAULT_ON_FREEFORM_DISPLAYS.isTrue()) {
+        if (!LegacyDesktopFlags.ENTER_DESKTOP_BY_DEFAULT_ON_FREEFORM_DISPLAYS.isTrue()) {
             return false;
         }
         return SystemProperties.getBoolean(ENTER_DESKTOP_BY_DEFAULT_ON_FREEFORM_DISPLAY_SYS_PROP,

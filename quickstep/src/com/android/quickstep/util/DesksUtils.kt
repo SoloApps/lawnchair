@@ -19,7 +19,7 @@ package com.android.quickstep.util
 import android.app.TaskInfo
 import android.content.ComponentName
 import android.content.res.Resources
-import android.window.DesktopExperienceFlags
+import app.lawnchair.compat.LegacyDesktopFlags
 import com.android.launcher3.Utilities
 import com.android.systemui.shared.recents.model.Task
 
@@ -32,8 +32,8 @@ class DesksUtils {
         fun areMultiDesksFlagsEnabled() =
             if (false) {
                 // LC-Ignored: Intentional, all Android desktop flags are disabled
-                DesktopExperienceFlags.ENABLE_MULTIPLE_DESKTOPS_BACKEND.isTrue &&
-                    DesktopExperienceFlags.ENABLE_MULTIPLE_DESKTOPS_FRONTEND.isTrue
+                LegacyDesktopFlags.ENABLE_MULTIPLE_DESKTOPS_BACKEND.isTrue &&
+                    LegacyDesktopFlags.ENABLE_MULTIPLE_DESKTOPS_FRONTEND.isTrue
             } else {
                 false
             }

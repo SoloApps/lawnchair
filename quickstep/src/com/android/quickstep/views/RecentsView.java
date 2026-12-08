@@ -128,7 +128,6 @@ import android.view.animation.Interpolator;
 import android.widget.ListView;
 import android.widget.OverScroller;
 import android.widget.Toast;
-import android.window.DesktopModeFlags;
 import android.window.PictureInPictureSurfaceTransaction;
 import android.window.TransitionInfo;
 
@@ -138,6 +137,7 @@ import androidx.annotation.UiThread;
 import androidx.core.graphics.ColorUtils;
 import androidx.dynamicanimation.animation.SpringAnimation;
 
+import app.lawnchair.compat.LegacyDesktopFlags;
 import com.android.internal.jank.Cuj;
 import com.android.launcher3.AbstractFloatingView;
 import com.android.launcher3.BaseActivity.MultiWindowModeChangedListener;
@@ -4401,7 +4401,7 @@ public abstract class RecentsView<
                                     SystemUiProxy.INSTANCE
                                             .get(getContext())
                                             .removeDesk(desktopTask.getDeskId());
-                                } else if (DesktopModeFlags
+                                } else if (LegacyDesktopFlags
                                         .ENABLE_DESKTOP_WINDOWING_BACK_NAVIGATION.isTrue()) {
                                     SystemUiProxy.INSTANCE
                                             .get(getContext())

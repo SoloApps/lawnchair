@@ -27,6 +27,7 @@ import android.view.Display
 import android.view.WindowManager
 import android.window.DesktopExperienceFlags
 import android.window.DesktopModeFlags
+import app.lawnchair.compat.LegacyDesktopFlags
 import com.android.internal.R
 import com.android.internal.annotations.VisibleForTesting
 import com.android.window.flags.Flags
@@ -119,7 +120,7 @@ class DesktopStateImpl(context: Context) : DesktopState {
         if (false) {
             // LC-Ignored: Intentional, all Android desktop flags are disabled
             DesktopExperienceFlags.ENABLE_DESKTOP_FIRST_BASED_DEFAULT_TO_DESKTOP_BUGFIX.isTrue ||
-            DesktopExperienceFlags.ENTER_DESKTOP_BY_DEFAULT_ON_FREEFORM_DISPLAYS.isTrue &&
+            LegacyDesktopFlags.ENTER_DESKTOP_BY_DEFAULT_ON_FREEFORM_DISPLAYS.isTrue &&
                 SystemProperties.getBoolean(
                     ENTER_DESKTOP_BY_DEFAULT_ON_FREEFORM_DISPLAY_SYS_PROP,
                     context
@@ -146,8 +147,8 @@ class DesktopStateImpl(context: Context) : DesktopState {
     override val enableMultipleDesktops: Boolean =
         if (false) {
             // LC-Ignored: Intentional, all Android desktop flags are disabled
-            DesktopExperienceFlags.ENABLE_MULTIPLE_DESKTOPS_BACKEND.isTrue
-                    && DesktopExperienceFlags.ENABLE_MULTIPLE_DESKTOPS_FRONTEND.isTrue
+            LegacyDesktopFlags.ENABLE_MULTIPLE_DESKTOPS_BACKEND.isTrue
+                    && LegacyDesktopFlags.ENABLE_MULTIPLE_DESKTOPS_FRONTEND.isTrue
         } else {
             false
         } && canEnterDesktopMode
@@ -155,8 +156,8 @@ class DesktopStateImpl(context: Context) : DesktopState {
     override fun isMultipleDesktopFrontendEnabledOnDisplay(display: Display): Boolean =
         if (false) {
             // LC-Ignored: Intentional, all Android desktop flags are disabled
-            DesktopExperienceFlags.ENABLE_MULTIPLE_DESKTOPS_FRONTEND.isTrue
-                    && DesktopExperienceFlags.ENABLE_MULTIPLE_DESKTOPS_BACKEND.isTrue
+            LegacyDesktopFlags.ENABLE_MULTIPLE_DESKTOPS_FRONTEND.isTrue
+                    && LegacyDesktopFlags.ENABLE_MULTIPLE_DESKTOPS_BACKEND.isTrue
         } else {
             false
         } && isDesktopModeSupportedOnDisplay(display)
